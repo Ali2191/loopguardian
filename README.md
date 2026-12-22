@@ -1,93 +1,102 @@
 # LoopGuardian
 
-Watches Claude Code sessions and warns you when the agent is going round in circles.
+Warns you when Claude Code is going round in circles, before it burns your tokens.
 
-[![PyPI](https://img.shields.io/pypi/v/loopguardian)](https://pypi.org/project/loopguardian/)
+[![CI](https://github.com/Ali2191/loopguardian/actions/workflows/ci.yml/badge.svg)](https://github.com/Ali2191/loopguardian/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Status: prototype](https://img.shields.io/badge/status-prototype-orange)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 
-A coding agent can get stuck: the same edit again, the same error again, tokens burning the whole time. LoopGuardian reads the session logs that Claude Code writes on your machine and looks for three signs of a loop. Nothing leaves your computer.
+A coding agent can get stuck: the same command again, the same error again, while you are in another window. LoopGuardian follows the session logs that Claude Code writes on your computer and sends a desktop notification when it sees a loop. It makes no network requests, and your logs stay on your machine.
 
-> **This is a prototype.** It looks for logs in `~/.claude/projects/<project>/sessions/`. Files stored directly in the project folder are not picked up, and many of the project's own tests fail. Read [Status](#status) before relying on it.
-
-## What it detects
-
-| Sign | Default |
-|---|---|
-| The same tool call with the same input | 3 times |
-| The same error | 2 times |
-| Activity with no file changes | 5 minutes |
+```text
+Repeated action #1
+  Bash (npm test) ran 3 times in a row with the same input
+  Interrupt it and give more context, or ask it to try another way.
+  session 5f0c1c6e  /Users/you/shop
+```
 
 ## Install
 
-Python 3.8 or newer. Desktop alerts work on macOS, through `terminal-notifier`.
+Python 3.10 or newer, on macOS or Linux.
 
 ```sh
-pip install loopguardian
-brew install terminal-notifier
+pip install git+https://github.com/Ali2191/loopguardian.git
 ```
-
-The PyPI package called `loopguard` is a different project by other people.
 
 ## Use it
 
 ```sh
-loopguardian setup      # answer a few questions, write the config
-loopguardian validate   # check the config
-loopguardian start      # start watching; Ctrl+C stops it
+loopguardian start              # watch every session; Ctrl+C stops it
+loopguardian service install    # or run it in the background, from every login
 ```
+
+That is all it needs. To see it work on a session you already have:
+
+```sh
+loopguardian check              # looks for loops in your latest session
+```
+
+## What it catches
+
+| Alert | Meaning | Default |
+|---|---|---|
+| Repeated action | The same tool call with the same input, or the same two or three steps, over and over | 3 times |
+| Repeated error | The same error, even when different commands cause it | 3 times |
+| No progress | Many calls, mostly repeats, and no file changed | 10 minutes |
+
+Normal work stays quiet. Test, edit, test, edit is not a loop, and neither is reading fifty different files. One loop gives one alert.
+
+## Commands
 
 | Command | What it does |
 |---|---|
-| `status` | Shows whether each part is working |
-| `analytics` | Reports on past sessions |
-| `performance` | Shows its own memory and CPU use |
-| `export` | Saves performance data as JSON |
-| `adapt` | Shows how the thresholds have adjusted |
-| `feedback` | Marks an alert as right or wrong |
+| `start` | Watches all sessions, subagents included |
+| `service install`, `service uninstall` | Starts it at login, or stops that |
+| `check [LOG]` | Looks for loops in a finished session (`--json` for scripts) |
+| `status` | Shows whether it is running and what it can see |
+| `analytics` | Calls, errors, edits and loops of recent sessions |
+| `history` | Lists past alerts |
+| `feedback ID --right` or `--wrong` | Rates an alert. Three wrong ones of a kind make it less sensitive |
+| `setup` | Asks a few questions and writes the config |
+| `validate` | Checks the config and explains any mistake |
+| `test-notification` | Sends a test notification |
 
-## Configuration
+## Settings
 
-`loopguard.config.json` in the current folder, or `~/.loopguard/config.json`:
+`loopguardian setup` writes `~/.loopguardian/config.json`. A `loopguardian.config.json` in the folder you start from wins over it.
 
 ```json
 {
   "detection": {
     "tool_call_repeats": 3,
-    "error_repeats": 2,
-    "stagnation_minutes": 5,
-    "adaptive_mode": true
+    "error_repeats": 3,
+    "stagnation_minutes": 10
   },
   "notifications": {
     "enabled": true,
+    "sound": true,
     "throttle_seconds": 30
   }
 }
 ```
 
-Every setting is described in the [user guide](docs/USER_GUIDE.md).
+Each setting is explained in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## How it works
 
+Every two seconds LoopGuardian reads what is new in the logs under `~/.claude/projects`. It compares each tool call with the ones before it and matches results to the calls that caused them, so it knows a real error from a file that contains the word "error". The details are in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
+## Development
+
+```sh
+git clone https://github.com/Ali2191/loopguardian.git
+cd loopguardian
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
 ```
-Claude Code log file -> file_watcher -> log_parser -> loop_detector -> notifications
-```
 
-`process_monitor` finds running Claude Code processes, and `session_discovery` matches them to log files.
-
-## Status
-
-Last worked on in May 2026. What needs doing, most useful first:
-
-1. Find session files in the project folder itself, not only in `sessions/`.
-2. Repair the test suite. The loop detector's own tests fail, partly because they were written for an older interface.
-3. Run it against real Claude Code sessions.
-
-Help with any of these is welcome.
-
-## Documentation
-
-[Quick start](docs/QUICK_START.md) · [User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 ## License
 

@@ -13,6 +13,6 @@ pip install -e ".[dev]"
 
 ## Before you open a pull request
 
-Run the tests for the part you changed, for example `pytest tests/test_config.py`. Many tests fail today, so say in the pull request which ones passed before and after your change.
+Run `pytest` and `ruff check .`. A change to detection needs a test that shows the loop being found, and one that shows similar normal work staying quiet.
 
 Keep each pull request to one change, and say in plain words what it does and how you tested it. Never commit real keys, tokens or personal data, including in test files.

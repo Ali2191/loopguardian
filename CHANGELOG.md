@@ -1,33 +1,19 @@
 # Changelog
 
-All notable changes to LoopGuard will be documented in this file.
+## 0.2.0
 
-## [0.1.0] - 2025-05-10
+Rewritten around the log format that Claude Code uses.
 
-### Added
-- Real-time Claude Code session monitoring
-- Loop detection for repeated tool calls, errors, and stagnation
-- macOS desktop notifications with terminal-notifier
-- Configurable detection thresholds
-- Background service with auto-start on login
-- CLI interface with start/stop/status/test commands
+- Finds sessions directly in the project folder, and subagent sessions.
+- Reads new log lines as they are written.
+- Detects two or three steps that repeat together.
+- Counts only results marked as errors, and matches errors that differ in timings.
+- Uses the system's own notifications. `terminal-notifier` is optional.
+- New commands: `check`, `history`, `test-notification`, `service install`.
+- Removed `performance`, `export` and `adapt`. `history --json` and `feedback` cover their use.
+- The config moved to `~/.loopguardian/config.json`, and the Python package is now called `loopguardian`.
+- Needs Python 3.10 or newer.
 
-### Features
-- Process monitoring for Claude Code detection
-- JSONL log file parsing and watching
-- Three types of loop detection:
-  - Tool call loops (same tool + parameters repeated N times)
-  - Error loops (identical error messages repeated N times)  
-  - Progress stagnation (no file changes during N minutes of activity)
-- Desktop notifications with actionable alerts
-- Configuration via `loopguard.config.json`
+## 0.1.0
 
-### Installation
-- `pip install loopguardian` for package installation
-- `./install.sh` for complete macOS setup with launchd service
-- Dependencies: watchdog, psutil, click, jsonschema, terminal-notifier
-
-### Known Issues
-- JSONL parsing requires properly formatted JSON lines
-- Timezone comparisons fixed for datetime compatibility
-- Background service requires manual launchd loading
+First release.
