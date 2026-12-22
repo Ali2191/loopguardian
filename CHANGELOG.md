@@ -23,7 +23,7 @@ All notable changes to LoopGuard will be documented in this file.
 - Configuration via `loopguard.config.json`
 
 ### Installation
-- `pip install loopguard` for package installation
+- `pip install loopguardian` for package installation
 - `./install.sh` for complete macOS setup with launchd service
 - Dependencies: watchdog, psutil, click, jsonschema, terminal-notifier
 

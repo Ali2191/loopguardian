@@ -261,7 +261,7 @@ echo "   • Remove any manual PATH modifications you added"
 echo ""
 
 echo "📝 Thank you for trying LoopGuardian!"
-echo "   • We'd appreciate feedback: https://github.com/loopguard/loopguard/issues"
+echo "   • We'd appreciate feedback: https://github.com/Ali2191/loopguardian/issues"
 echo "   • Consider reinstalling in the future!"
 echo ""
 

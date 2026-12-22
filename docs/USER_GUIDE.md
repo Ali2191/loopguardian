@@ -1,5 +1,7 @@
 # LoopGuard User Guide
 
+> Written for the first release. Available commands are `start`, `status`, `analytics`, `setup`, `validate`, `performance`, `export`, `adapt` and `feedback`; ignore any other command mentioned here.
+
 ## Table of Contents
 
 1. [Introduction](#introduction)
@@ -42,7 +44,7 @@ The easiest way to install LoopGuard is using the provided installer script:
 
 ```bash
 # Download and run the installer
-curl -fsSL https://raw.githubusercontent.com/loopguard/loopguard/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Ali2191/loopguardian/main/install.sh | bash
 
 # Or if you have the source code:
 ./install.sh
@@ -63,8 +65,8 @@ If you prefer manual installation:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/loopguard/loopguard.git
-cd loopguard
+git clone https://github.com/Ali2191/loopguardian.git
+cd loopguardian
 
 # 2. Create virtual environment
 python3 -m venv ~/.loopguard/venv
@@ -88,13 +90,13 @@ After installation, verify everything is working:
 
 ```bash
 # Check if LoopGuard command is available
-loopguard --version
+loopguardian --version
 
 # Check service status
 launchctl list | grep loopguard
 
 # Test notifications
-loopguard test
+loopguardian test
 ```
 
 ## Quick Start
@@ -110,10 +112,10 @@ loopguard test
 
 ```bash
 # Check current status
-loopguard status
+loopguardian status
 
 # Test notifications
-loopguard test
+loopguardian test
 
 # View recent activity
 loopguard activity
@@ -222,10 +224,10 @@ LoopGuard uses macOS notification system to provide real-time alerts:
 
 ```bash
 # Test notification system
-loopguard test
+loopguardian test
 
 # Check notification settings
-loopguard config --show notifications
+loopguardian config --show notifications
 ```
 
 ### Notification Types
@@ -258,22 +260,22 @@ notifications:
 
 ```bash
 # Version information
-loopguard --version
+loopguardian --version
 loopguard -v
 
 # Help documentation
-loopguard --help
+loopguardian --help
 loopguard -h
 
 # Status and monitoring
-loopguard status
+loopguardian status
 loopguard activity
 loopguard logs
 
 # Configuration
-loopguard config --show
-loopguard config --set detection.tool_call_repeats 5
-loopguard config --reset
+loopguardian config --show
+loopguardian config --set detection.tool_call_repeats 5
+loopguardian config --reset
 ```
 
 ### Monitor Commands
@@ -297,35 +299,35 @@ loopguard monitor status
 
 ```bash
 # Test notification system
-loopguard test
-loopguard test notification
+loopguardian test
+loopguardian test notification
 
 # Test detection system
-loopguard test detection
+loopguardian test detection
 
 # Test configuration
-loopguard test config
+loopguardian test config
 ```
 
 ### Configuration Commands
 
 ```bash
 # Show current configuration
-loopguard config show
+loopguardian config show
 
 # Show specific section
-loopguard config show detection
-loopguard config show notifications
+loopguardian config show detection
+loopguardian config show notifications
 
 # Set configuration value
-loopguard config set detection.tool_call_repeats 4
-loopguard config set notifications.enabled false
+loopguardian config set detection.tool_call_repeats 4
+loopguardian config set notifications.enabled false
 
 # Reset configuration to defaults
-loopguard config reset
+loopguardian config reset
 
 # Validate configuration
-loopguard config validate
+loopguardian config validate
 ```
 
 ## Troubleshooting
@@ -358,7 +360,7 @@ tail -f ~/.loopguard/logs/loopguard.error.log
 **Solutions**:
 ```bash
 # Test notification system
-loopguard test notification
+loopguardian test notification
 
 # Check terminal-notifier installation
 which terminal-notifier
@@ -375,11 +377,11 @@ brew install terminal-notifier
 **Solutions**:
 ```bash
 # Adjust detection sensitivity
-loopguard config set detection.tool_call_repeats 5
-loopguard config set detection.stagnation_minutes 10
+loopguardian config set detection.tool_call_repeats 5
+loopguardian config set detection.stagnation_minutes 10
 
 # Increase notification throttling
-loopguard config set notifications.throttle_seconds 60
+loopguardian config set notifications.throttle_seconds 60
 ```
 
 #### High Resource Usage
@@ -389,13 +391,13 @@ loopguard config set notifications.throttle_seconds 60
 **Solutions**:
 ```bash
 # Check current resource usage
-loopguard status
+loopguardian status
 
 # Reduce monitoring frequency
-loopguard config set monitoring.check_interval_seconds 30
+loopguardian config set monitoring.check_interval_seconds 30
 
 # Exclude large directories from monitoring
-loopguard config set monitoring.watch_directories '["~/Desktop"]'
+loopguardian config set monitoring.watch_directories '["~/Desktop"]'
 ```
 
 ### Debug Mode
@@ -404,7 +406,7 @@ Enable debug logging for troubleshooting:
 
 ```bash
 # Enable debug mode
-loopguard config set logging.level DEBUG
+loopguardian config set logging.level DEBUG
 
 # Monitor debug logs
 tail -f ~/.loopguard/logs/loopguard.log
@@ -456,8 +458,8 @@ LoopGuard can be integrated with IDE development workflows:
 
 ```bash
 # IDE-specific configuration
-loopguard config set monitoring.ide "vscode"
-loopguard config set monitoring.project_detection true
+loopguardian config set monitoring.ide "vscode"
+loopguardian config set monitoring.project_detection true
 ```
 
 ### Session Automation
@@ -482,7 +484,7 @@ loopguard metrics
 loopguard metrics --detailed
 
 # Resource usage
-loopguard status --resources
+loopguardian status --resources
 ```
 
 ## Uninstallation
@@ -496,7 +498,7 @@ Use the provided uninstall script for complete removal:
 ./uninstall.sh
 
 # Or download and run directly
-curl -fsSL https://raw.githubusercontent.com/loopguard/loopguard/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Ali2191/loopguardian/main/uninstall.sh | bash
 ```
 
 The uninstaller will:
@@ -543,9 +545,9 @@ cp -r ~/loopguard-backup-YYYYMMDD/* ~/.loopguard/
 
 ### Getting Help
 
-- **Documentation**: https://loopguard.readthedocs.io/
-- **Issues**: https://github.com/loopguard/loopguard/issues
-- **Discussions**: https://github.com/loopguard/loopguard/discussions
+- **Documentation**: https://github.com/Ali2191/loopguardian/tree/main/docs
+- **Issues**: https://github.com/Ali2191/loopguardian/issues
+- **Discussions**: https://github.com/Ali2191/loopguardian/issues
 - **Community**: https://discord.gg/loopguard
 
 ### Contributing
@@ -556,7 +558,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 When reporting issues, please include:
 
-1. LoopGuard version (`loopguard --version`)
+1. LoopGuard version (`loopguardian --version`)
 2. macOS version
 3. Python version
 4. Error logs from `~/.loopguard/logs/`

@@ -1,62 +1,62 @@
-# LoopGuard
+# LoopGuardian
 
-Real-time AI coding agent loop detector for Claude Code that prevents wasted tokens and costs by alerting you when agents get stuck in repetitive loops.
+Watches Claude Code sessions and warns you when the agent is going round in circles.
 
-## The Problem
+[![PyPI](https://img.shields.io/pypi/v/loopguardian)](https://pypi.org/project/loopguardian/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Status: prototype](https://img.shields.io/badge/status-prototype-orange)
 
-AI coding agents get stuck in repetitive loops — editing the same file over and over, hitting the same error repeatedly, hallucinating tool calls — burning your token quota and costing real money before you even notice.
+A coding agent can get stuck: the same edit again, the same error again, tokens burning the whole time. LoopGuardian reads the session logs that Claude Code writes on your machine and looks for three signs of a loop. Nothing leaves your computer.
 
-LoopGuard monitors your Claude Code sessions in real-time and sends desktop notifications when it detects the agent is looping.
+> **This is a prototype.** It looks for logs in `~/.claude/projects/<project>/sessions/`. Files stored directly in the project folder are not picked up, and many of the project's own tests fail. Read [Status](#status) before relying on it.
 
-## Features
+## What it detects
 
-- **Real-time Monitoring**: Background service that auto-detects Claude Code sessions
-- **Loop Detection**: Identifies three types of loops:
-  - Repeated identical tool calls (same tool + parameters)
-  - Repeated identical error messages  
-  - No meaningful file changes during activity
-- **Desktop Alerts**: Native macOS notifications with actionable information
-- **Configurable Thresholds**: Customize detection sensitivity per project
-- **Zero Friction**: Install once, runs automatically on login
+| Sign | Default |
+|---|---|
+| The same tool call with the same input | 3 times |
+| The same error | 2 times |
+| Activity with no file changes | 5 minutes |
 
-## Quick Start
+## Install
 
-### Installation
+Python 3.8 or newer. Desktop alerts work on macOS, through `terminal-notifier`.
 
-```bash
+```sh
 pip install loopguardian
-```
-
-### Dependencies
-
-```bash
-# Install terminal-notifier for desktop notifications
 brew install terminal-notifier
 ```
 
-### Usage
+The PyPI package called `loopguard` is a different project by other people.
 
-```bash
-# Start LoopGuard service
-loopguardian start
+## Use it
 
-# Check status
-loopguardian status
-
-# Test notifications
-loopguardian test
+```sh
+loopguardian setup      # answer a few questions, write the config
+loopguardian validate   # check the config
+loopguardian start      # start watching; Ctrl+C stops it
 ```
+
+| Command | What it does |
+|---|---|
+| `status` | Shows whether each part is working |
+| `analytics` | Reports on past sessions |
+| `performance` | Shows its own memory and CPU use |
+| `export` | Saves performance data as JSON |
+| `adapt` | Shows how the thresholds have adjusted |
+| `feedback` | Marks an alert as right or wrong |
 
 ## Configuration
 
-Create a `loopguardian.config.json` file in your project root or `~/.loopguardian/config.json`:
+`loopguard.config.json` in the current folder, or `~/.loopguard/config.json`:
 
 ```json
 {
   "detection": {
     "tool_call_repeats": 3,
     "error_repeats": 2,
-    "stagnation_minutes": 5
+    "stagnation_minutes": 5,
+    "adaptive_mode": true
   },
   "notifications": {
     "enabled": true,
@@ -65,55 +65,30 @@ Create a `loopguardian.config.json` file in your project root or `~/.loopguardia
 }
 ```
 
-### Detection Settings
+Every setting is described in the [user guide](docs/USER_GUIDE.md).
 
-- **tool_call_repeats**: Number of identical tool calls before alerting (default: 3)
-- **error_repeats**: Number of identical errors before alerting (default: 2)  
-- **stagnation_minutes**: Minutes of activity without file changes before alerting (default: 5)
-
-### Notification Settings
-
-- **enabled**: Enable/disable desktop notifications (default: true)
-- **throttle_seconds**: Minimum seconds between identical alerts (default: 30)
-
-## How It Works
-
-1. **Process Detection**: LoopGuard monitors for Claude Code processes starting up
-2. **Log Monitoring**: When Claude Code is detected, LoopGuard starts watching the session log files
-3. **Pattern Analysis**: Real-time analysis detects loop patterns using configurable thresholds
-4. **Desktop Alerts**: Immediate notifications when loops are detected with suggested actions
-
-## Example Alerts
+## How it works
 
 ```
-🚨 LOOP DETECTED: Tool 'str_replace' repeated 3 times on auth.py.
-   Session: a1b2c3d4e5f6...
-   Severity: medium  
-   Suggested: Interrupt the session and provide more specific context
+Claude Code log file -> file_watcher -> log_parser -> loop_detector -> notifications
 ```
 
-## Architecture
+`process_monitor` finds running Claude Code processes, and `session_discovery` matches them to log files.
 
-- **Process Monitor**: Detects Claude Code startup via process monitoring
-- **Log Monitor**: File watching service for Claude Code session logs
-- **Loop Detector**: Pattern recognition engine with configurable thresholds
-- **Notification Service**: macOS desktop notification system
-- **Configuration Manager**: Handles settings and user preferences
+## Status
 
-## Development
+Last worked on in May 2026. What needs doing, most useful first:
 
-```bash
-# Install development dependencies
-pip install -r requirements.txt
+1. Find session files in the project folder itself, not only in `sessions/`.
+2. Repair the test suite. The loop detector's own tests fail, partly because they were written for an older interface.
+3. Run it against real Claude Code sessions.
 
-# Run in development mode
-python -m loopguard.cli start
-```
+Help with any of these is welcome.
+
+## Documentation
+
+[Quick start](docs/QUICK_START.md) · [User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 
-MIT License - see LICENSE file for details.
-
-## Contributing
-
-Contributions welcome! Please read the contributing guidelines and submit pull requests to the GitHub repository.
+[MIT](LICENSE)

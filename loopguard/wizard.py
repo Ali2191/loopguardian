@@ -681,7 +681,7 @@ class FirstRunWizard:
         click.echo()
         click.echo("🎉 Setup complete! LoopGuard is now protecting your Claude Code sessions.")
         click.echo()
-        click.echo("Need help? Visit: https://loopguard.readthedocs.io/")
+        click.echo("Need help? Visit: https://github.com/Ali2191/loopguardian/tree/main/docs")
 
 
 def run_first_time_wizard() -> bool:

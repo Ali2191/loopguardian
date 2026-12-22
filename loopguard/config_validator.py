@@ -46,7 +46,7 @@ class UserFriendlyConfigValidator:
     """Enhanced configuration validator with user-friendly error messages"""
     
     def __init__(self) -> None:
-        self.documentation_base = "https://github.com/loopguard/loopguard/docs"
+        self.documentation_base = "https://github.com/Ali2191/loopguardian/blob/main/docs/USER_GUIDE.md"
         self.common_errors = self._init_common_error_patterns()
         self.validators = self._init_custom_validators()
     
@@ -204,7 +204,7 @@ class UserFriendlyConfigValidator:
                     'Must be an integer >= 2',
                     tool_repeats,
                     'Set to 3 for balanced detection',
-                    f'{self.documentation_base}/detection#tool-call-repeats'
+                    f'{self.documentation_base}'
                 ))
             elif tool_repeats > 10:
                 errors.append(ConfigValidationError(
@@ -212,7 +212,7 @@ class UserFriendlyConfigValidator:
                     'Value too high may miss actual loops',
                     tool_repeats,
                     'Consider values between 2-5 for better detection',
-                    f'{self.documentation_base}/detection#tool-call-repeats'
+                    f'{self.documentation_base}'
                 ))
         
         # Error repeats validation
@@ -224,7 +224,7 @@ class UserFriendlyConfigValidator:
                     'Must be an integer >= 1',
                     error_repeats,
                     'Set to 2 for typical error loop detection',
-                    f'{self.documentation_base}/detection#error-repeats'
+                    f'{self.documentation_base}'
                 ))
         
         # Stagnation minutes validation
@@ -236,7 +236,7 @@ class UserFriendlyConfigValidator:
                     'Must be an integer >= 1',
                     stagnation,
                     'Set to 5 for balanced stagnation detection',
-                    f'{self.documentation_base}/detection#stagnation'
+                    f'{self.documentation_base}'
                 ))
             elif stagnation > 60:
                 errors.append(ConfigValidationError(
@@ -244,7 +244,7 @@ class UserFriendlyConfigValidator:
                     'Very high value may delay important alerts',
                     stagnation,
                     'Consider values between 3-15 minutes',
-                    f'{self.documentation_base}/detection#stagnation'
+                    f'{self.documentation_base}'
                 ))
         
         return errors
@@ -263,7 +263,7 @@ class UserFriendlyConfigValidator:
                     'Must be an integer >= 10 seconds',
                     throttle,
                     'Set to 30 seconds to avoid notification spam',
-                    f'{self.documentation_base}/notifications#throttling'
+                    f'{self.documentation_base}'
                 ))
             elif throttle > 600:  # 10 minutes
                 errors.append(ConfigValidationError(
@@ -271,7 +271,7 @@ class UserFriendlyConfigValidator:
                     'Very high throttle may delay important alerts',
                     throttle,
                     'Consider values between 30-120 seconds',
-                    f'{self.documentation_base}/notifications#throttling'
+                    f'{self.documentation_base}'
                 ))
         
         # Quiet hours validation
@@ -286,7 +286,7 @@ class UserFriendlyConfigValidator:
                     'Must be an integer between 0-23',
                     start_hour,
                     'Use 22 (10 PM) for typical quiet hours start',
-                    f'{self.documentation_base}/notifications#quiet-hours'
+                    f'{self.documentation_base}'
                 ))
             
             if end_hour is not None and (not isinstance(end_hour, int) or not (0 <= end_hour <= 23)):
@@ -295,7 +295,7 @@ class UserFriendlyConfigValidator:
                     'Must be an integer between 0-23',
                     end_hour,
                     'Use 7 (7 AM) for typical quiet hours end',
-                    f'{self.documentation_base}/notifications#quiet-hours'
+                    f'{self.documentation_base}'
                 ))
         
         return errors
@@ -313,7 +313,7 @@ class UserFriendlyConfigValidator:
                     'Must be a positive integer',
                     max_sessions,
                     'Set to 10 for balanced performance',
-                    f'{self.documentation_base}/performance#max-sessions'
+                    f'{self.documentation_base}'
                 ))
             elif max_sessions > 100:
                 errors.append(ConfigValidationError(
@@ -321,7 +321,7 @@ class UserFriendlyConfigValidator:
                     'Very high value may impact system performance',
                     max_sessions,
                     'Consider values between 5-20 for most systems',
-                    f'{self.documentation_base}/performance#max-sessions'
+                    f'{self.documentation_base}'
                 ))
         
         return errors
@@ -340,7 +340,7 @@ class UserFriendlyConfigValidator:
                     'Path does not exist',
                     claude_path,
                     'Install Claude Code or provide correct path',
-                    f'{self.documentation_base}/setup#claude-code-path'
+                    f'{self.documentation_base}'
                 ))
             elif not os.access(path, os.R_OK):
                 errors.append(ConfigValidationError(
@@ -348,7 +348,7 @@ class UserFriendlyConfigValidator:
                     'Path is not readable',
                     claude_path,
                     'Check file permissions for this directory',
-                    f'{self.documentation_base}/setup#permissions'
+                    f'{self.documentation_base}'
                 ))
         
         return errors
@@ -370,7 +370,7 @@ class UserFriendlyConfigValidator:
                     'High threshold conflicts with adaptive mode',
                     tool_repeats,
                     'Lower to 3-5 when using adaptive mode',
-                    f'{self.documentation_base}/detection#adaptive-mode'
+                    f'{self.documentation_base}'
                 ))
         
         # Check notification settings consistency
@@ -382,7 +382,7 @@ class UserFriendlyConfigValidator:
                     'High throttle may defeat notification purpose',
                     throttle,
                     'Use 30-120 seconds for responsive alerts',
-                    f'{self.documentation_base}/notifications#throttling'
+                    f'{self.documentation_base}'
                 ))
         
         return errors
@@ -422,7 +422,7 @@ class UserFriendlyConfigValidator:
                     f'Deprecated setting: {message}',
                     self._get_nested_value(config, deprecated),
                     'Remove this setting from configuration',
-                    f'{self.documentation_base}/migration#deprecated-settings'
+                    f'{self.documentation_base}'
                 ))
         
         return errors

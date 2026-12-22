@@ -1,5 +1,7 @@
 # LoopGuard Troubleshooting Guide
 
+> Written for the first release. Available commands are `start`, `status`, `analytics`, `setup`, `validate`, `performance`, `export`, `adapt` and `feedback`; ignore any other command mentioned here.
+
 ## Table of Contents
 
 1. [Installation Issues](#installation-issues)
@@ -84,7 +86,7 @@ python3 -m pip --version
 launchctl list | grep loopguard
 
 # Check service status
-loopguard status
+loopguardian status
 ```
 
 **Solutions**:
@@ -124,7 +126,7 @@ source ~/.loopguard/venv/bin/activate
 pip install --upgrade -r requirements.txt
 
 # Reset configuration
-loopguard config reset
+loopguardian config reset
 ```
 
 ### Service Won't Stop
@@ -153,7 +155,7 @@ launchctl load ~/Library/LaunchAgents/com.loopguard.agent.plist
 **Diagnosis**:
 ```bash
 # Test notification system
-loopguard test notification
+loopguardian test notification
 
 # Check terminal-notifier
 which terminal-notifier
@@ -180,14 +182,14 @@ terminal-notifier -title "Test" -message "This is a test"
 **Solutions**:
 ```bash
 # Increase throttling
-loopguard config set notifications.throttle_seconds 60
+loopguardian config set notifications.throttle_seconds 60
 
 # Make detection less sensitive
-loopguard config set detection.tool_call_repeats 5
-loopguard config set detection.error_repeats 3
+loopguardian config set detection.tool_call_repeats 5
+loopguardian config set detection.error_repeats 3
 
 # Disable specific notification types
-loopguard config set notifications.enabled false
+loopguardian config set notifications.enabled false
 ```
 
 ### Notification Sound Not Working
@@ -203,7 +205,7 @@ loopguard config set notifications.enabled false
 terminal-notifier -title "Test" -message "Sound test" -sound default
 
 # Disable sound if not working
-loopguard config set notifications.sound false
+loopguardian config set notifications.sound false
 ```
 
 ## Detection Problems
@@ -215,11 +217,11 @@ loopguard config set notifications.sound false
 **Solutions**:
 ```bash
 # Adjust detection thresholds
-loopguard config set detection.tool_call_repeats 5
-loopguard config set detection.stagnation_minutes 10
+loopguardian config set detection.tool_call_repeats 5
+loopguardian config set detection.stagnation_minutes 10
 
 # Exclude certain directories
-loopguard config set monitoring.watch_directories '["~/Desktop"]'
+loopguardian config set monitoring.watch_directories '["~/Desktop"]'
 
 # Add custom rules to ignore specific patterns
 ```
@@ -231,14 +233,14 @@ loopguard config set monitoring.watch_directories '["~/Desktop"]'
 **Solutions**:
 ```bash
 # Make detection more sensitive
-loopguard config set detection.tool_call_repeats 2
-loopguard config set detection.error_repeats 1
+loopguardian config set detection.tool_call_repeats 2
+loopguardian config set detection.error_repeats 1
 
 # Enable debug logging
-loopguard config set logging.level DEBUG
+loopguardian config set logging.level DEBUG
 
 # Check what's being monitored
-loopguard status --verbose
+loopguardian status --verbose
 ```
 
 ### Claude Code Not Detected
@@ -248,7 +250,7 @@ loopguard status --verbose
 **Diagnosis**:
 ```bash
 # Check Claude Code path
-loopguard config show monitoring.claude_code_path
+loopguardian config show monitoring.claude_code_path
 
 # Verify Claude Code installation
 ls -la "/Applications/Claude.app"
@@ -257,10 +259,10 @@ ls -la "/Applications/Claude.app"
 **Solutions**:
 ```bash
 # Set correct Claude Code path
-loopguard config set monitoring.claude_code_path "/Applications/Claude.app"
+loopguardian config set monitoring.claude_code_path "/Applications/Claude.app"
 
 # Add alternative paths
-loopguard config set monitoring.claude_code_paths '["/Applications/Claude.app", "~/Applications/Claude.app"]'
+loopguardian config set monitoring.claude_code_paths '["/Applications/Claude.app", "~/Applications/Claude.app"]'
 ```
 
 ## Performance Issues
@@ -272,7 +274,7 @@ loopguard config set monitoring.claude_code_paths '["/Applications/Claude.app", 
 **Diagnosis**:
 ```bash
 # Check resource usage
-loopguard status --resources
+loopguardian status --resources
 
 # Monitor process activity
 top -pid $(pgrep -f loopguard)
@@ -281,13 +283,13 @@ top -pid $(pgrep -f loopguard)
 **Solutions**:
 ```bash
 # Reduce monitoring frequency
-loopguard config set monitoring.check_interval_seconds 30
+loopguardian config set monitoring.check_interval_seconds 30
 
 # Exclude large directories
-loopguard config set monitoring.watch_directories '["~/Desktop"]'
+loopguardian config set monitoring.watch_directories '["~/Desktop"]'
 
 # Limit file patterns
-loopguard config set monitoring.file_patterns '["*.py", "*.js"]'
+loopguardian config set monitoring.file_patterns '["*.py", "*.js"]'
 ```
 
 ### High Memory Usage
@@ -297,8 +299,8 @@ loopguard config set monitoring.file_patterns '["*.py", "*.js"]'
 **Solutions**:
 ```bash
 # Reduce log retention
-loopguard config set logging.max_file_size_mb 5
-loopguard config set logging.backup_count 2
+loopguardian config set logging.max_file_size_mb 5
+loopguardian config set logging.backup_count 2
 
 # Clear old logs
 rm ~/.loopguard/logs/*.old
@@ -315,13 +317,13 @@ launchctl start com.loopguard.agent
 **Solutions**:
 ```bash
 # Disable real-time monitoring
-loopguard config set monitoring.real_time false
+loopguardian config set monitoring.real_time false
 
 # Increase check intervals
-loopguard config set monitoring.check_interval_seconds 60
+loopguardian config set monitoring.check_interval_seconds 60
 
 # Monitor fewer directories
-loopguard config set monitoring.watch_directories '["~/Desktop"]'
+loopguardian config set monitoring.watch_directories '["~/Desktop"]'
 ```
 
 ## Configuration Issues
@@ -333,7 +335,7 @@ loopguard config set monitoring.watch_directories '["~/Desktop"]'
 **Diagnosis**:
 ```bash
 # Validate configuration
-loopguard config validate
+loopguardian config validate
 
 # Check syntax
 python -c "import yaml; yaml.safe_load(open('~/.loopguard/config/config.yaml'))"
@@ -342,13 +344,13 @@ python -c "import yaml; yaml.safe_load(open('~/.loopguard/config/config.yaml'))"
 **Solutions**:
 ```bash
 # Reset to defaults
-loopguard config reset
+loopguardian config reset
 
 # Edit manually with validation
 nano ~/.loopguard/config/config.yaml
 
 # Test specific sections
-loopguard config show detection
+loopguardian config show detection
 ```
 
 ### Configuration Not Applied
@@ -362,7 +364,7 @@ launchctl stop com.loopguard.agent
 launchctl start com.loopguard.agent
 
 # Verify config is being read
-loopguard config show
+loopguardian config show
 
 # Check for syntax errors in config file
 grep -n "error" ~/.loopguard/logs/loopguard.error.log
@@ -376,7 +378,7 @@ grep -n "error" ~/.loopguard/logs/loopguard.error.log
 ```bash
 # Create default config
 mkdir -p ~/.loopguard/config
-loopguard config reset
+loopguardian config reset
 
 # Or create manually
 cat > ~/.loopguard/config/config.yaml << EOF
@@ -440,7 +442,7 @@ zip -r ~/loopguard-support.zip ~/.loopguard/logs/ ~/.loopguard/config/
 
 ```bash
 # Enable debug logging
-loopguard config set logging.level DEBUG
+loopguardian config set logging.level DEBUG
 
 # Run in foreground
 loopguard monitor start --foreground --debug
@@ -453,9 +455,9 @@ tail -f ~/.loopguard/logs/loopguard.log | grep DEBUG
 
 ```bash
 # Test individual components
-loopguard test detection
-loopguard test notification
-loopguard test config
+loopguardian test detection
+loopguardian test notification
+loopguardian test config
 
 # Test with custom config
 loopguard monitor start --config /path/to/test-config.yaml
@@ -525,14 +527,14 @@ When reporting issues, include:
 
 1. **System Information**:
    ```bash
-   loopguard --version
+   loopguardian --version
    sw_vers
    python3 --version
    ```
 
 2. **Configuration**:
    ```bash
-   loopguard config show
+   loopguardian config show
    ```
 
 3. **Recent Logs**:
@@ -543,13 +545,13 @@ When reporting issues, include:
 4. **Service Status**:
    ```bash
    launchctl list | grep loopguard
-   loopguard status
+   loopguardian status
    ```
 
 ### Community Support
 
-- **GitHub Issues**: https://github.com/loopguard/loopguard/issues
-- **Discussions**: https://github.com/loopguard/loopguard/discussions
+- **GitHub Issues**: https://github.com/Ali2191/loopguardian/issues
+- **Discussions**: https://github.com/Ali2191/loopguardian/issues
 - **Discord**: https://discord.gg/loopguard
 
 ### Creating a Support Bundle
@@ -574,7 +576,7 @@ launchctl stop com.loopguard.agent
 cp ~/.loopguard/config/config.yaml ~/loopguard-config-backup.yaml
 
 # Reset everything
-loopguard config reset
+loopguardian config reset
 rm ~/.loopguard/logs/*
 
 # Restart

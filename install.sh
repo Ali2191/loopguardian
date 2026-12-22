@@ -358,8 +358,8 @@ echo "   • Edit config: nano $config_file"
 echo ""
 
 echo "� Documentation:"
-echo "   • User Guide: https://loopguard.readthedocs.io/"
-echo "   • Issues: https://github.com/loopguard/loopguard/issues"
+echo "   • User Guide: https://github.com/Ali2191/loopguardian/tree/main/docs"
+echo "   • Issues: https://github.com/Ali2191/loopguardian/issues"
 echo ""
 
 if [[ "$notifications" == "true" ]]; then
